@@ -227,3 +227,5 @@ code{font-family:Consolas,ui-monospace,monospace;background:#f3f2ef;padding:1px 
 @keyframes seqIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 [data-seq]:not(.seq-wait),.judge3:not([hidden]){animation:seqIn .5s ease both}
 .judge3[hidden]{display:none}
+.gptask{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)}
+.gptask textarea{margin-top:8px;font-size:14px}

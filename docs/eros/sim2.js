@@ -34,11 +34,21 @@ function drawLog(){document.getElementById('pLog').innerHTML=(S.logP||[]).map(r=
 document.getElementById('recP').onclick=()=>{const r=setP(P);save({logP:(S.logP||[]).concat([{P,rms:r}]).slice(-8)});drawLog();toast(P.toFixed(3)+'시간 기록')};
 
 /* 2: AI */
-const prompt=`첨부한 CSV는 소행성 433 에로스를 1975년 1월 다섯 밤 동안 측광한 자료입니다.
-열: night(밤 번호), date_UT, observers, JD_light_time_corrected(빛 도달 시간 보정 율리우스일), relative_mag(상대 등급, 작을수록 밝음). 밤마다 등급의 0점이 다를 수 있습니다.
-에로스의 자전주기(시간)를 구하고, 방법과 후보 주기, 최종 값을 고른 근거를 설명해 주세요.`;
-document.getElementById('prompt').value=prompt;
-document.getElementById('copyPrompt').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(prompt).then(()=>toast('복사했습니다'),()=>toast('직접 선택해 복사하세요'));
+/* Prompt templates sent to ChatGPT with the observation table appended. */
+const DATA_HEAD='\n\n[관측 자료] 소행성 433 에로스, 1975년 1월 다섯 밤, 589점 (Millis et al. 1976, DAMIT)\n열: 밤 번호, 시간(1975년 1월 19일 0시 세계시부터 지난 시간, h, 빛 도달 시간 보정), 상대 등급(작을수록 밝음, 밤마다 0점이 다를 수 있음)\n';
+const DATA_ROWS=D.nights.map((n,k)=>n.jd.map((j,i)=>`${k+1},${((j-D.t0)*24).toFixed(2)},${n.mag[i].toFixed(3)}`).join('\n')).join('\n');
+const TPL={
+  period:()=>`아래는 소행성 에로스의 실제 측광 자료입니다. 에로스의 자전주기(시간)를 구해 주세요. 사용한 방법, 후보 주기, 최종 값을 고른 근거를 설명해 주세요.`,
+  compare:()=>`아래는 소행성 에로스의 실제 측광 자료입니다.\n어떤 AI는 Lomb–Scargle 주기 분석으로 자전주기를 2.632시간이라고 답했습니다.\n나는 위상 접기로 ${P.toFixed(3)}시간을 찾았습니다(4차 푸리에 곡선과의 흩어짐 ${fourierFit(phases(P),m,4).rms.toFixed(3)}).\n두 값을 비교해 어느 쪽이 실제 자전주기에 가까운지, 그렇게 판단한 근거를 길쭉한 소행성의 밝기 곡선과 연결해 설명해 주세요.`,
+  free:()=>`나는 중학생이고, 1975년 1월 관측한 소행성 에로스의 밝기 자료로 자전주기와 모양을 탐구하고 있습니다. 궁금한 점:\n`};
+const NEEDS_DATA={period:1,compare:1,free:0};
+const pr=document.getElementById('prompt'),tpl=document.getElementById('tpl');
+const curTpl=()=>tpl.querySelector('input:checked').value;
+function fillPrompt(){pr.value=TPL[curTpl()]();document.getElementById('dataTag').hidden=!NEEDS_DATA[curTpl()]}
+tpl.onchange=fillPrompt;fillPrompt();
+const fullPrompt=()=>pr.value+(NEEDS_DATA[curTpl()]?DATA_HEAD+DATA_ROWS:'');
+document.getElementById('toGpt').onclick=()=>{const q=fullPrompt();if(!pr.value.trim()){toast('물어볼 내용을 쓰세요');return}window.open('https://chatgpt.com/?q='+encodeURIComponent(q).replace(/%2C/g,','),'_blank','noopener')};
+document.getElementById('copyPrompt').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(fullPrompt()).then(()=>toast('복사했습니다'),()=>toast('직접 선택해 복사하세요'));
 const aiP=document.getElementById('aiP');if(S.aiP)aiP.value=S.aiP;
 const opt={xlabel:'위상',ylabel:'밝기',pad:{l:46,r:12,t:10,b:34},xstep:.25,yfmt:yf};
 const cmpA=new Plot(document.getElementById('cmpA'),opt),cmpB=new Plot(document.getElementById('cmpB'),Object.assign({},opt));
@@ -100,7 +110,7 @@ const seq=Eros.Seq(document.getElementById('lesson'));
 Stepper(document.getElementById('lesson'),i=>{
   if(i===0)drawL1();
   if(i===1){fold.resize();setP(P);drawLog()}
-  if(i===2){cmpA.resize();cmpB.resize();drawCmp()}
+  if(i===2){cmpA.resize();cmpB.resize();drawCmp();if(curTpl()==='compare')fillPrompt()}
   if(i===3){mfit.resize();drawModel()}
   if(i===4){drawSum();nearCalc();const s0=Store.get().l2||{};document.getElementById('firstShow2').textContent=(s0.firstP?s0.firstP+'시간 · ':'')+(s0.first2||'')||'(0단계에서 쓴 예상이 없음)'}
 });

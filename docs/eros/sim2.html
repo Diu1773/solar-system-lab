@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2차시 탐구 시뮬레이터 · 자전주기와 모양 추론</title>
-<link rel="stylesheet" href="eros.css?v=27">
-<script defer src="data/eros-data.js?v=27"></script>
-<script defer src="eros.js?v=27"></script>
-<script defer src="sim2.js?v=27"></script>
+<link rel="stylesheet" href="eros.css?v=28">
+<script defer src="data/eros-data.js?v=28"></script>
+<script defer src="eros.js?v=28"></script>
+<script defer src="sim2.js?v=28"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -100,11 +100,14 @@ f, p = LombScargle(t, m).autopower(minimum_frequency=1/8, maximum_frequency=1/2)
 print(f'자전주기: {1/f[p.argmax()]:.3f} 시간')</pre>
         <p class="note"><b>실행 결과</b> <code>자전주기: 2.632 시간</code></p>
         <p class="note"><b>AI의 결론</b> “에로스의 자전주기는 약 2.63시간입니다.”</p>
-        <details><summary>교실에서 직접 AI에 물어보기</summary>
-          <p class="note"><a href="data/eros-1975-five-nights.csv" download>다섯 밤 CSV</a>와 요청문을 학교에서 허용한 AI에 넣고 답을 비교합니다.</p>
-          <textarea id="prompt" rows="4" readonly></textarea>
-          <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="copyPrompt">요청문 복사</button><input class="num" id="aiP" type="number" step="0.001" placeholder="AI 주기"><button class="btn sm" type="button" id="foldAi">이 값으로 접기</button></div>
-        </details>
+        <div class="gptask">
+          <h3>ChatGPT에 직접 물어보기</h3>
+          <div class="choice" id="tpl"><label><input type="radio" name="tpl" value="period" checked>자전주기 구하기</label><label><input type="radio" name="tpl" value="compare">내 결과와 비교</label><label><input type="radio" name="tpl" value="free">궁금한 것</label></div>
+          <textarea id="prompt" rows="6" data-opt></textarea>
+          <p class="note" id="dataTag" style="margin:4px 0 0">+ 관측 자료 589점 자동 첨부</p>
+          <div class="row" style="margin-top:8px"><button class="btn primary sm" type="button" id="toGpt">ChatGPT로 보내기 ↗</button><button class="btn sm" type="button" id="copyPrompt">요청문 복사</button></div>
+          <div class="row" style="margin-top:10px"><input class="num" id="aiP" type="number" step="0.001" placeholder="AI 주기" data-opt><span class="note">시간</span><button class="btn sm" type="button" id="foldAi">이 값으로 접기</button></div>
+        </div>
       </div>
       <div class="box">
         <div data-seq="a2" data-need="click" id="lsItem"><h3>① AI 값으로 접기 · ② 내 값으로 접기</h3>
