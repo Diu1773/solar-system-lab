@@ -7,8 +7,10 @@ const st=Store.get().l1||{};
 const save=p=>Store.merge('l1',p);
 const bind=(id,key,num)=>{const el=document.getElementById(id);if(!el)return;if(st[key]!=null)el.value=st[key];el.oninput=()=>{save({[key]:num?+el.value:el.value});updateGuess()}};
 
-/* step 0 */
+/* step 0: the real night as the opening material */
 bind('first','first');
+{const yr0=[Math.max(...M)+.08,Math.min(...M)-.08],ip=new Plot(document.getElementById('intro'),{xlabel:'1975년 1월 23일 세계시 (시)',ylabel:'밝기 (등급) · 위가 밝음',yfmt:y=>(+y.toFixed(1)).toString(),xstep:.5});
+ ip.setRange(5,11.25,yr0[0],yr0[1]);ip.layers=[(g,p)=>p.points(T,M,'#1f4fa8',3)];ip.draw()}
 
 /* step 1: predict light-curve profile for each shape from real images, then check with the model */
 const css=document.createElement('style');

@@ -15,6 +15,10 @@ function drawFolded(plot,Pv,fit){const ph=phases(Pv),f=fourierFit(ph,m,4);plot.s
   plot.layers=[(gx,p)=>{dots(gx,p,ph);if(fit){const xs=[],ys=[];for(let k=0;k<=200;k++){xs.push(k/200);ys.push(f.f(k/200))}p.line(xs,ys,'#141414',1.6)}}];plot.draw();return f.rms}
 document.getElementById('legend').innerHTML=D.nights.map((n,k)=>{const d=n.date.split('.')[0].split('-');return `<span><i style="background:${C[k]}"></i>${+d[1]}월 ${+d[2]}일</span>`}).join('');
 
+document.getElementById('legend0').innerHTML=document.getElementById('legend').innerHTML;
+{const ip=new Plot(document.getElementById('intro2'),{xlabel:'1월 19일 0시부터 지난 날',ylabel:'밝기 · 위가 밝음',xstep:1,yfmt:yf});
+ ip.setRange(0,11,Y0,Y1);ip.layers=[(gx,p)=>dots(gx,p,t.map(x=>x/24))];ip.draw()}
+
 /* 1: period */
 const fold=new Plot(document.getElementById('fold'),{xlabel:'위상',ylabel:'밝기 · 위가 밝음',xstep:.25,yfmt:yf});
 const pS=document.getElementById('pSlider'),pN=document.getElementById('pNum'),pO=document.getElementById('pOut'),fitC=document.getElementById('showFit'),view=document.getElementById('view');

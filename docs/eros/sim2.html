@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2차시 탐구 시뮬레이터 · 자전주기와 모양 추론</title>
-<link rel="stylesheet" href="eros.css?v=25">
-<script defer src="data/eros-data.js?v=25"></script>
-<script defer src="eros.js?v=25"></script>
-<script defer src="sim2.js?v=25"></script>
+<link rel="stylesheet" href="eros.css?v=26">
+<script defer src="data/eros-data.js?v=26"></script>
+<script defer src="eros.js?v=26"></script>
+<script defer src="sim2.js?v=26"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -36,7 +36,12 @@
   <!-- 0 -->
   <section class="step">
     <div class="step-title"><h2>처음 생각</h2><small>수업자료 · 탐구 질문 다음</small></div>
-    <div class="gbar"><div><b>목표</b>탐구를 시작하기 전 내 예상 남기기</div><div><b>할 일</b>지난 시간 결과를 바탕으로 에로스의 자전주기와 모양 예상하기</div><div><b>남길 것</b>처음 예상 (마지막에 다시 비교)</div></div>
+    <div class="gbar"><div><b>목표</b>탐구를 시작하기 전 내 예상 남기기</div><div><b>할 일</b>다섯 밤의 실제 관측 자료와 지난 시간 결과를 보고 자전주기와 모양 예상하기</div><div><b>남길 것</b>처음 예상 (마지막에 다시 비교)</div></div>
+    <div class="box" style="margin-top:20px">
+      <h3>실제 관측 자료 · 1975년 1월 다섯 밤, 에로스의 밝기</h3>
+      <canvas id="intro2" class="plot" height="280" aria-label="1975년 1월 다섯 밤 에로스 광도곡선"></canvas>
+      <div class="legend" id="legend0" style="margin-top:6px"></div>
+    </div>
     <div class="grid" style="grid-template-columns:1.2fr .8fr">
       <div class="box">
         <h3>에로스의 자전주기와 모양은?</h3>
