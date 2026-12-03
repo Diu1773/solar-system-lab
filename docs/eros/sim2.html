@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2차시 탐구 시뮬레이터 · 자전주기와 모양 추론</title>
-<link rel="stylesheet" href="eros.css?v=22">
-<script defer src="data/eros-data.js?v=22"></script>
-<script defer src="eros.js?v=22"></script>
-<script defer src="sim2.js?v=22"></script>
+<link rel="stylesheet" href="eros.css?v=25">
+<script defer src="data/eros-data.js?v=25"></script>
+<script defer src="eros.js?v=25"></script>
+<script defer src="sim2.js?v=25"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -19,7 +19,7 @@
   <div class="head">
     <div class="kicker">2차시 탐구 시뮬레이터</div>
     <h1>소행성의 자전주기와 모양 추론</h1>
-    <div class="inq"><span>탐구 질문</span>에로스는 몇 시간마다 한 바퀴 돌고, 어떤 모양일까?</div>
+    <div class="inq"><span>탐구 질문</span>에로스의 자전주기와 모양은?</div>
     <div class="inq goalline"><span>학습목표 1</span>여러 밤의 관측 자료를 위상으로 접어 소행성의 자전주기를 구할 수 있다.</div>
     <div class="inq goalline"><span>학습목표 2</span>AI가 낸 분석 결과를 자료와 물리적 근거로 검증할 수 있다.</div>
     <div class="inq goalline"><span>학습목표 3</span>모형을 관측에 맞추어 소행성의 모양을 추론하고 탐사선 결과와 비교할 수 있다.</div>
@@ -39,7 +39,7 @@
     <div class="gbar"><div><b>목표</b>탐구를 시작하기 전 내 예상 남기기</div><div><b>할 일</b>지난 시간 결과를 바탕으로 에로스의 자전주기와 모양 예상하기</div><div><b>남길 것</b>처음 예상 (마지막에 다시 비교)</div></div>
     <div class="grid" style="grid-template-columns:1.2fr .8fr">
       <div class="box">
-        <h3>에로스는 몇 시간마다 한 바퀴 돌고, 어떤 모양일까?</h3>
+        <h3>에로스의 자전주기와 모양은?</h3>
         <div class="row" style="margin-top:8px"><input class="num" id="firstP" type="number" step="0.1" placeholder="예상 주기"><span class="note">시간</span></div>
         <textarea id="first2" rows="4" style="margin-top:10px" placeholder="예상 모양과 그렇게 생각한 이유"></textarea>
       </div>
@@ -149,7 +149,7 @@ print(f'자전주기: {1/f[p.argmax()]:.3f} 시간')</pre>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="box">
         <h3>NEAR 슈메이커가 찍은 에로스의 자전</h3>
-        <img src="media/eros-rotation.gif" alt="NEAR 슈메이커가 2000년 12월 3–4일 촬영한 에로스 자전 영상" style="width:100%;background:#000">
+        <video src="media/eros-rotation.mp4" autoplay loop muted playsinline controls aria-label="NEAR 슈메이커가 2000년 12월 3–4일 촬영한 에로스 자전 영상" style="width:100%;display:block;background:#000"></video>
         <p class="note">2000년 12월 3–4일, 에로스 중심에서 200 km 궤도. 영상 아래 숫자는 촬영 시각과 에로스 경도 · NASA/JHUAPL</p>
         <table class="log"><tbody>
           <tr><th>첫 장면</th><td>12월 3일 23:08:30 · 경도 146°</td></tr>
@@ -165,7 +165,7 @@ print(f'자전주기: {1/f[p.argmax()]:.3f} 시간')</pre>
         <table class="log"><tbody id="sum2"></tbody></table>
         <label class="note" for="diffWhy" style="display:block;margin-top:12px">같은 점과 다른 점, 다른 이유(모형의 가정)</label><textarea id="diffWhy" rows="2"></textarea>
         <div class="then"><b>처음 예상</b><p id="firstShow2">—</p></div>
-        <label class="note" for="claim" style="display:block;margin-top:10px">최종 답: 에로스는 몇 시간마다 한 바퀴 돌고, 어떤 모양일까?</label><textarea id="claim" rows="2" placeholder="에로스는 약 …시간마다 한 바퀴 돌고, … 모양이다. 탐사선 값과 비교하면 …"></textarea>
+        <label class="note" for="claim" style="display:block;margin-top:10px">최종 답</label><textarea id="claim" rows="2" placeholder="에로스는 약 …시간마다 한 바퀴 돌고, … 모양이다. 탐사선 값과 비교하면 …"></textarea>
         <label class="note" for="changed2">처음 예상에서 바뀐 점</label><textarea id="changed2" rows="2"></textarea>
         <label class="note" for="aiNote">AI 답에서 받아들인 것과 고친 것</label><textarea id="aiNote" rows="2"></textarea>
         <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="print2">기록 인쇄 · PDF</button><button class="btn" type="button" id="saveJson">기록 파일 저장</button></div>

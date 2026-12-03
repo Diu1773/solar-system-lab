@@ -14,7 +14,7 @@ bind('first','first');
 const css=document.createElement('style');
 css.textContent=`.hyp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}
 .hyp3 .ph{background:#000;height:180px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.hyp3 .ph img{max-width:100%;max-height:100%;object-fit:contain}
+.hyp3 .ph img,.hyp3 .ph video{max-width:100%;max-height:100%;object-fit:contain}
 .hyp3 h3{margin:12px 0 2px;font-size:17px}.hyp3 .src{font-size:12px;color:var(--muted);margin-bottom:8px}
 .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
 .opts label{border:1px solid var(--rule2);border-radius:6px;padding:6px;cursor:pointer;background:#fff;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--ink2);text-align:center}
@@ -26,16 +26,16 @@ css.textContent=`.hyp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)
 @media(max-width:900px){.hyp3,.cmp4{grid-template-columns:1fr}}`;
 document.head.appendChild(css);
 const SHAPES=[
-  {k:'spot',name:'무늬가 있는 둥근 소행성',img:'media/ceres-rotation.gif',src:'세레스 자전 영상 · Dawn 탐사선, 2015 · NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',opt:{mode:'sphere',dark:.6}},
+  {k:'spot',name:'무늬가 있는 둥근 소행성',img:'media/ceres-rotation.mp4',src:'세레스 자전 영상 · Dawn 탐사선, 2015 · NASA/JPL-Caltech/UCLA/MPS/DLR/IDA',opt:{mode:'sphere',dark:.6}},
   {k:'long',name:'길쭉한 소행성',img:'media/ida-rotation.jpg',src:'이다가 도는 모습(연속 사진) · Galileo 탐사선, 1993 · NASA/JPL',opt:{mode:'ellipsoid',ab:2.4,bc:1.05}},
   {k:'peanut',name:'땅콩 모양 소행성',img:'media/kleopatra-rotation.gif',src:'클레오파트라를 여러 방향에서 본 모습 · VLT 망원경 · ESO/Vernazza, Marchis et al., CC BY 4.0',opt:{mode:'peanut'}}];
 const PROFILES=[{k:'one',label:'극대 1번',f:p=>-Math.cos(2*Math.PI*p)},{k:'two',label:'극대 2번 · 고른 모양',f:p=>-Math.cos(4*Math.PI*p)},{k:'twodiff',label:'극대 2번 · 고르지 않은 모양',f:p=>-Math.cos(4*Math.PI*p)+.3*Math.sin(2*Math.PI*p)+.25*Math.cos(6*Math.PI*p+1)}];
 const box=document.getElementById('hyp3');
-box.innerHTML=SHAPES.map(s=>`<div class="card3" data-k="${s.k}"><div class="ph"><img src="${s.img}" alt="${s.name}의 실제 사진"></div><h3>${s.name}</h3><div class="src">${s.src}</div>
+box.innerHTML=SHAPES.map(s=>`<div class="card3" data-k="${s.k}"><div class="ph">${s.img.endsWith('.mp4')?`<video src="${s.img}" autoplay loop muted playsinline aria-label="${s.name}의 실제 영상"></video>`:`<img src="${s.img}" alt="${s.name}의 실제 사진">`}</div><h3>${s.name}</h3><div class="src">${s.src}</div>
   <div class="note"><b>① 예측</b> 이 모양이 한 바퀴 돌 때의 밝기 곡선</div>
   <div class="opts">${PROFILES.map(p=>`<label><input type="radio" name="pred-${s.k}" value="${p.k}"><canvas height="46" data-prof="${p.k}"></canvas>${p.label}</label>`).join('')}</div>
   <div class="note" style="margin-top:12px"><b>② 돌려 보기</b> 모형을 한 바퀴 돌리며 밝기 측정</div>
-  <div class="spin"><canvas class="model" height="150"></canvas><div class="lum"><span>밝기</span><strong>—</strong></div></div>
+  <div class="spin"><canvas class="model" height="210"></canvas><div class="lum"><span>밝기</span><strong>—</strong></div></div>
   <canvas class="plot trace" height="130"></canvas>
   <div class="row" style="margin-top:8px"><button class="btn sm primary" type="button" data-spin="${s.k}" disabled>돌려 보기</button><button class="btn sm" type="button" data-reset="${s.k}">다시</button></div>
   <div class="judge3" hidden><div class="note"><b>③ 판단</b> 나타난 곡선이 내 예측과 같은가?</div>

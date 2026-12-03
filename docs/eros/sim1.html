@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1차시 탐구 시뮬레이터 · 에로스의 밝기 변화</title>
-<link rel="stylesheet" href="eros.css?v=23">
-<script defer src="data/eros-data.js?v=23"></script>
-<script defer src="eros.js?v=23"></script>
-<script defer src="sim1.js?v=23"></script>
+<link rel="stylesheet" href="eros.css?v=25">
+<script defer src="data/eros-data.js?v=25"></script>
+<script defer src="eros.js?v=25"></script>
+<script defer src="sim1.js?v=25"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -19,7 +19,7 @@
   <div class="head">
     <div class="kicker">1차시 탐구 시뮬레이터</div>
     <h1>에로스의 밝기 변화</h1>
-    <div class="inq"><span>탐구 질문</span>에로스의 밝기는 왜 몇 시간마다 변할까?</div>
+    <div class="inq"><span>탐구 질문</span>에로스의 밝기가 변하는 까닭은?</div>
     <div class="inq goalline"><span>학습목표 2</span>실제 관측 자료에서 소행성의 밝기 변화를 읽고, 그 원인에 대한 가설을 세울 수 있다.</div>
   </div>
 
@@ -35,9 +35,8 @@
     <div class="gbar"><div><b>목표</b>탐구를 시작하기 전 내 생각 남기기</div><div><b>할 일</b>에로스의 밝기가 변하는 까닭을 지금 아는 만큼 쓰기</div><div><b>남길 것</b>처음 생각 (마지막에 다시 비교)</div></div>
     <div class="grid" style="grid-template-columns:1.2fr .8fr">
       <div class="box">
-        <h3>에로스의 밝기는 왜 몇 시간마다 변할까?</h3>
+        <h3>에로스의 밝기가 변하는 까닭은?</h3>
         <textarea id="first" rows="5" placeholder="내 생각: 에로스의 밝기가 변하는 까닭은 …"></textarea>
-        <p class="note">정답을 쓰는 칸이 아님. 지금 떠오르는 생각과 그 이유를 그대로 쓰기.</p>
       </div>
       <div class="box">
         <h3>1901년의 보고</h3>
@@ -52,7 +51,6 @@
     <div class="step-title"><h2>가설별 밝기 예측</h2><small>실제 탐사선·망원경 사진으로 본 세 가지 모양</small></div>
     <div class="gbar"><div><b>목표</b>소행성의 모양에 따라 밝기 곡선이 어떻게 달라지는지 알기</div><div><b>할 일</b>① 밝기 곡선 예측 → ② 모형을 한 바퀴 돌려 밝기 측정 → ③ 예측과 비교</div><div><b>남길 것</b>모양마다 예측, 나타난 곡선의 극대 횟수와 모양</div></div>
     <div class="hyp3" id="hyp3"></div>
-    <p class="note" style="margin-top:14px">돌려 보는 모형은 각 모양을 단순화한 것. 지구 쪽에서 햇빛이 비치고, 보이는 면이 넓고 밝을수록 밝게 계산.</p>
     <p class="note"><b>다음:</b> 수업자료 ‘1975년 1월, 실제 관측’ → 2단계</p>
   </section>
 
@@ -97,7 +95,7 @@
       <div class="box">
         <h3>처음 생각과 최종 답</h3>
         <div class="then"><b>처음 생각</b><p id="firstShow">—</p></div>
-        <label class="note" for="answer" style="display:block;margin-top:10px">최종 답: 에로스의 밝기는 왜 몇 시간마다 변할까?</label>
+        <label class="note" for="answer" style="display:block;margin-top:10px">최종 답</label>
         <textarea id="answer" rows="3" placeholder="에로스의 밝기가 변하는 까닭은 … 근거는 …"></textarea>
         <label class="note" for="changed">처음 생각에서 바뀐 점</label>
         <textarea id="changed" rows="2"></textarea>

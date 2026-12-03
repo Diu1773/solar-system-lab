@@ -106,7 +106,7 @@ function makeMesh(nu,nv,rough){
   for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*nu+i,b=j*nu+(i+1)%nu,c=(j+1)*nu+(i+1)%nu,d=(j+1)*nu+i;F.push([a,b,c],[a,c,d])}
   return {V,F};
 }
-const MESH_ROCK=makeMesh(48,24,.045),MESH_SMOOTH=makeMesh(48,24,0);
+const MESH_ROCK=makeMesh(48,24,.045),MESH_SMOOTH=makeMesh(48,24,0),MESH_SPHERE=makeMesh(96,48,0);
 function renderBody(canvas,opt){
   const o=Object.assign({ab:2.4,bc:1,theta:90,phase:0,mode:'ellipsoid',dark:.35,scale:1},opt);
   const dpr=window.devicePixelRatio||1,W=Math.max(120,canvas.offsetWidth||canvas.getBoundingClientRect().width);if(!canvas.dataset.h)canvas.dataset.h=canvas.getAttribute('height')||260;const H=+canvas.dataset.h;
@@ -115,7 +115,7 @@ function renderBody(canvas,opt){
   const th=o.theta*Math.PI/180,ob=[Math.sin(th),0,Math.cos(th)],right=[0,1,0],up=[-Math.cos(th),0,Math.sin(th)];
   const psi=2*Math.PI*o.phase,cp=Math.cos(psi),sp=Math.sin(psi);
   const sph=o.mode==='sphere',pea=o.mode==='peanut',ax=(sph||pea)?[1,1,1]:[o.ab,1,1/o.bc];
-  const parts=pea?[{r:1,c:-.62,M:MESH_ROCK},{r:.78,c:.98,M:MESH_ROCK}]:[{r:1,c:0,M:sph?MESH_SMOOTH:MESH_ROCK}];
+  const parts=pea?[{r:1,c:-.62,M:MESH_ROCK},{r:.78,c:.98,M:MESH_ROCK}]:[{r:1,c:0,M:sph?MESH_SPHERE:MESH_ROCK}];
   const ext=sph?1:pea?1.8:Math.max(o.ab,1/o.bc,1);const size=Math.min(W/2/(ext*1.12),H/2/(sph?1.25:Math.max(1.6,ext*.75)))*o.scale;
   const L=[ob[0]*.97+.15,ob[1]+.18,ob[2]*.97];const ln=Math.hypot(...L);L[0]/=ln;L[1]/=ln;L[2]/=ln;
   const tris=[];
@@ -129,7 +129,7 @@ function renderBody(canvas,opt){
       if(n[0]*(mx-C0[0])+n[1]*(my-C0[1])+n[2]*(mz-C0[2])<0)n=n.map(q=>-q);
       const facing=n[0]*ob[0]+n[1]*ob[1]+n[2]*ob[2];if(facing<=0)continue;
       const lam=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
-      let alb=1;if(sph){const lon=frac((A[3]+B[3]+C[3])/3/(2*Math.PI));alb=(lon>.5)?o.dark:1}
+      let alb=1;if(sph){const lon=frac((A[3]+Math.PI/96)/(2*Math.PI));alb=(lon>.5)?o.dark:1}
       const depth=mx*ob[0]+my*ob[1]+mz*ob[2];
       tris.push([depth,[A,B,C],.12+.88*lam,alb]);
     }

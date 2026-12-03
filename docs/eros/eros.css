@@ -183,6 +183,15 @@ details[open] summary{margin-bottom:6px}
   .brand span{display:none}
   .wrap{padding:24px 16px 70px}
 }
+@media (max-width:700px){
+  .grid[style]{grid-template-columns:1fr!important}
+  .top-in{padding:0 14px;gap:12px}
+  .brand b{white-space:nowrap;font-size:15px}
+  .top nav{gap:0;overflow-x:auto;min-width:0}
+  .top nav a{white-space:nowrap;padding:6px 8px;font-size:13.5px}
+  .box{min-width:0;overflow-x:auto}
+  .stepper button{flex:none}
+}
 @media print{
   .top,.stepper,.foot,.film-nav,.btn,.no-print{display:none!important}
   .step[hidden]{display:none}
