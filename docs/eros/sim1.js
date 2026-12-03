@@ -33,16 +33,16 @@ const SHAPES=[
   {k:'peanut',name:'땅콩 모양 소행성',img:'media/kleopatra-rotation.gif',src:'클레오파트라를 여러 방향에서 본 모습 · VLT 망원경 · ESO/Vernazza, Marchis et al., CC BY 4.0',opt:{mode:'peanut'}}];
 const PROFILES=[{k:'one',label:'극대 1번',f:p=>-Math.cos(2*Math.PI*p)},{k:'two',label:'극대 2번 · 고른 모양',f:p=>-Math.cos(4*Math.PI*p)},{k:'twodiff',label:'극대 2번 · 고르지 않은 모양',f:p=>-Math.cos(4*Math.PI*p)+.3*Math.sin(2*Math.PI*p)+.25*Math.cos(6*Math.PI*p+1)}];
 const box=document.getElementById('hyp3');
-box.innerHTML=SHAPES.map(s=>`<div class="card3" data-k="${s.k}"><div class="ph">${s.img.endsWith('.mp4')?`<video src="${s.img}" autoplay loop muted playsinline aria-label="${s.name}의 실제 영상"></video>`:`<img src="${s.img}" alt="${s.name}의 실제 사진">`}</div><h3>${s.name}</h3><div class="src">${s.src}</div>
-  <div class="note"><b>① 예측</b> 이 모양이 한 바퀴 돌 때의 밝기 곡선</div>
-  <div class="opts">${PROFILES.map(p=>`<label><input type="radio" name="pred-${s.k}" value="${p.k}"><canvas height="46" data-prof="${p.k}"></canvas>${p.label}</label>`).join('')}</div>
-  <div class="note" style="margin-top:12px"><b>② 돌려 보기</b> 모형을 한 바퀴 돌리며 밝기 측정</div>
+box.innerHTML=SHAPES.map(s=>`<div class="card3" data-k="${s.k}" data-seq="cards"><div class="ph">${s.img.endsWith('.mp4')?`<video src="${s.img}" autoplay loop muted playsinline aria-label="${s.name}의 실제 영상"></video>`:`<img src="${s.img}" alt="${s.name}의 실제 사진">`}</div><h3>${s.name}</h3><div class="src">${s.src}</div>
+  <div data-seq="c-${s.k}"><div class="note"><b>① 예측</b> 이 모양이 한 바퀴 돌 때의 밝기 곡선</div>
+  <div class="opts">${PROFILES.map(p=>`<label><input type="radio" name="pred-${s.k}" value="${p.k}"><canvas height="46" data-prof="${p.k}"></canvas>${p.label}</label>`).join('')}</div></div>
+  <div data-seq="c-${s.k}" class="spinbox"><div class="note" style="margin-top:12px"><b>② 돌려 보기</b> 모형을 한 바퀴 돌리며 밝기 측정</div>
   <div class="spin"><canvas class="model" height="210"></canvas><div class="lum"><span>밝기</span><strong>—</strong></div></div>
   <canvas class="plot trace" height="130"></canvas>
-  <div class="row" style="margin-top:8px"><button class="btn sm primary" type="button" data-spin="${s.k}" disabled>돌려 보기</button><button class="btn sm" type="button" data-reset="${s.k}">다시</button></div>
+  <div class="row" style="margin-top:8px"><button class="btn sm primary" type="button" data-spin="${s.k}" disabled>돌려 보기</button><button class="btn sm" type="button" data-reset="${s.k}">다시</button></div></div>
   <div class="judge3" hidden><div class="note"><b>③ 판단</b> 나타난 곡선이 내 예측과 같은가?</div>
     <div class="choice"><label><input type="radio" name="same-${s.k}" value="yes">같음</label><label><input type="radio" name="same-${s.k}" value="no">다름</label></div>
-    <input class="field" data-why="${s.k}" placeholder="극대는 몇 번? 모양은?" style="margin-top:6px"></div></div>`).join('');
+    <input class="field" data-opt data-why="${s.k}" placeholder="극대는 몇 번? 모양은?" style="margin-top:6px"></div></div>`).join('');
 function drawThumb(c,prof){const dpr=devicePixelRatio||1,W=c.offsetWidth||90,H=46;c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);g.strokeStyle='#141414';g.lineWidth=1.6;g.beginPath();
   const pr=PROFILES.find(p=>p.k===prof);let lo=9,hi=-9;const ys=[];for(let i=0;i<=60;i++){const v=pr.f(i/60);ys.push(v);lo=Math.min(lo,v);hi=Math.max(hi,v)}
   ys.forEach((v,i)=>{const x=4+i/60*(W-8),y=H-6-(v-lo)/(hi-lo)*(H-12);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()}
@@ -70,6 +70,12 @@ box.querySelectorAll('.opts input').forEach(inp=>{const k=inp.name.slice(5);if(s
 box.querySelectorAll('.judge3 input[type=radio]').forEach(inp=>{const k=inp.name.slice(5);if(st['same_'+k]===inp.value)inp.checked=true;inp.onchange=()=>save({['same_'+k]:inp.value})});
 box.querySelectorAll('[data-why]').forEach(inp=>{const k=inp.dataset.why;if(st['why_'+k])inp.value=st['why_'+k];inp.oninput=()=>save({['why_'+k]:inp.value})});
 
+function showCard(k){const s=SHAPES.find(x=>x.k===k),c=card(k);if(!state[k])return;state[k].plot.resize();
+  if(st['seen_'+k]||state[k].i>N)drawModel(state[k].plot,s);else resetCard(k);
+  if(!state[k].timer)renderBody(c.querySelector('canvas.model'),Object.assign({phase:0,theta:88,label:'지구 쪽에서 본 모습'},s.opt));
+  c.querySelectorAll('[data-prof]').forEach(cv=>drawThumb(cv,cv.dataset.prof))}
+box.addEventListener('seqshow',e=>{const c=e.target.closest('.card3');if(c)requestAnimationFrame(()=>showCard(c.dataset.k))});
+
 /* step 2: one night with two cursors */
 const yr=[Math.max(...M)+.08,Math.min(...M)-.08];
 const night=new Plot(document.getElementById('night'),{xlabel:'1975년 1월 23일 세계시 (시)',ylabel:'밝기 (등급) · 위가 밝음',yfmt:y=>(+y.toFixed(1)).toString(),xstep:.5});
@@ -91,7 +97,8 @@ cv.addEventListener('pointermove',e=>{const [x,y]=px(e);
   if(drag){cur[drag]=Math.max(5,Math.min(11.25,+night.invX(x).toFixed(3)));drawNight();return}
   let best=-1,bd=144;for(let i=0;i<T.length;i++){const d=(night.X(T[i])-x)**2+(night.Y(M[i])-y)**2;if(d<bd){bd=d;best=i}}
   if(best!==hover){hover=best;drawNight();document.getElementById('readout').textContent=best>=0?`세계시 ${hm(T[best]).replace('시간','시')} · 밝기 ${M[best].toFixed(3)} 등급`:'빨간 A·B 선을 끌어 극대에 맞추기.'}});
-cv.addEventListener('pointerup',()=>{drag=null;save({A:cur.A,B:cur.B})});
+const abItem=document.getElementById('abItem');const moved=()=>{abItem.dataset.clicked='1';seq&&seq.update()};if(st.A!=null)abItem.dataset.clicked='1';if(st.dt)document.getElementById('saveItem').dataset.clicked='1';
+cv.addEventListener('pointerup',()=>{drag=null;save({A:cur.A,B:cur.B});moved()});
 document.querySelectorAll('[data-nudge]').forEach(b=>b.onclick=()=>{const [k,s]=b.dataset.nudge.split(',');cur[k]=+(cur[k]+(+s)/60).toFixed(4);drawNight();save({A:cur.A,B:cur.B})});
 bind('peaks','peaks',1);bind('amp','amp',1);bind('hypWhy','why');bind('answer','answer');bind('changed','changed');
 const radio=(el,key)=>{if(st[key])(el.querySelector(`input[value="${st[key]}"]`)||{}).checked=true;el.addEventListener('change',()=>{save({[key]:el.querySelector('input:checked').value});updateGuess()})};
@@ -112,6 +119,7 @@ function updateGuess(){const s=Store.get().l1||{};const g=document.getElementByI
   if(s.dt&&n){const P=s.dt*n;save({guess:P});g.textContent=hm(P)}else g.textContent=s.dt?'모양을 고르세요':'2단계에서 시간을 기록하세요'}
 document.getElementById('print1').onclick=()=>{const secs=[...document.querySelectorAll('section.step')];const was=secs.map(s=>s.hidden);secs.forEach(s=>s.hidden=false);window.print();secs.forEach((s,k)=>s.hidden=was[k])};
 
+const seq=Eros.Seq(document.getElementById('lesson'));
 Stepper(document.getElementById('lesson'),i=>{
   if(i===1)requestAnimationFrame(()=>{box.querySelectorAll('[data-prof]').forEach(c=>drawThumb(c,c.dataset.prof));initCards()});
   if(i===2){night.resize();drawNight()}

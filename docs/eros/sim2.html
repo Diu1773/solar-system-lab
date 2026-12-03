@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2차시 탐구 시뮬레이터 · 자전주기와 모양 추론</title>
-<link rel="stylesheet" href="eros.css?v=26">
-<script defer src="data/eros-data.js?v=26"></script>
-<script defer src="eros.js?v=26"></script>
-<script defer src="sim2.js?v=26"></script>
+<link rel="stylesheet" href="eros.css?v=27">
+<script defer src="data/eros-data.js?v=27"></script>
+<script defer src="eros.js?v=27"></script>
+<script defer src="sim2.js?v=27"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -107,17 +107,17 @@ print(f'자전주기: {1/f[p.argmax()]:.3f} 시간')</pre>
         </details>
       </div>
       <div class="box">
-        <h3>① AI 값으로 접기 · ② 내 값으로 접기</h3>
-        <div class="row"><button class="btn sm" type="button" id="useLs">① 2.632시간으로 접기</button></div>
-        <canvas id="cmpA" class="plot" height="170"></canvas><p class="note" id="cmpALabel" style="margin:4px 0 10px"></p>
-        <canvas id="cmpB" class="plot" height="170"></canvas><p class="note" id="cmpBLabel" style="margin:4px 0 0"></p>
+        <div data-seq="a2" data-need="click" id="lsItem"><h3>① AI 값으로 접기 · ② 내 값으로 접기</h3>
+        <div class="row"><button class="btn sm" type="button" id="useLs">① 2.632시간으로 접기</button></div></div>
+        <div data-seq="a2"><canvas id="cmpA" class="plot" height="170"></canvas><p class="note" id="cmpALabel" style="margin:4px 0 10px"></p>
+        <canvas id="cmpB" class="plot" height="170"></canvas><p class="note" id="cmpBLabel" style="margin:4px 0 0"></p></div>
       </div>
     </div>
-    <div class="box" style="margin-top:20px">
+    <div class="box" style="margin-top:20px" data-seq="a2">
       <h3>③ 판정 · ④ 고쳐 쓰기</h3>
       <p class="note">두 흩어짐이 거의 같다면 자료만으로는 정할 수 없음 → 1차시의 모양별 밝기 곡선(길쭉한 모양은 한 바퀴에 극대 2번)을 근거로 판정</p>
       <div class="choice" id="judge"><label><input type="radio" name="judge" value="ai">AI 값이 자전주기</label><label><input type="radio" name="judge" value="double">AI 값의 두 배가 자전주기</label><label><input type="radio" name="judge" value="other">다른 값</label></div>
-      <textarea id="judgeWhy" rows="3" style="margin-top:10px" placeholder="AI 답 고쳐 쓰기: AI가 놓친 것은 … 따라서 에로스의 자전주기는 …"></textarea>
+      <textarea data-seq="a2" id="judgeWhy" rows="3" style="margin-top:10px" placeholder="AI 답 고쳐 쓰기: AI가 놓친 것은 … 따라서 에로스의 자전주기는 …"></textarea>
     </div>
   </section>
 
@@ -160,20 +160,20 @@ print(f'자전주기: {1/f[p.argmax()]:.3f} 시간')</pre>
           <tr><th>첫 장면</th><td>12월 3일 23:08:30 · 경도 146°</td></tr>
           <tr><th>마지막 장면</th><td>12월 4일 04:14:20 · 경도 142°</td></tr>
         </tbody></table>
-        <div class="row" style="margin-top:10px;gap:10px"><label class="note">걸린 시간</label><input class="num" id="nh" type="number" step="1" placeholder="시" style="width:70px"><input class="num" id="nm" type="number" step="1" placeholder="분" style="width:70px"><label class="note">돈 각도</label><input class="num" id="ndeg" type="number" step="1" placeholder="°" style="width:80px"></div>
-        <div class="meter"><span>탐사선 영상으로 구한 자전주기 = 걸린 시간 × 360° ÷ 돈 각도</span><strong id="nearP">—</strong></div>
+        <div class="row" data-seq="n4" style="margin-top:10px;gap:10px"><label class="note">걸린 시간</label><input class="num" id="nh" type="number" step="1" placeholder="시" style="width:70px"><input class="num" id="nm" type="number" step="1" placeholder="분" style="width:70px"><label class="note">돈 각도</label><input class="num" id="ndeg" type="number" step="1" placeholder="°" style="width:80px"></div>
+        <div data-seq="n4"><div class="meter"><span>탐사선 영상으로 구한 자전주기 = 걸린 시간 × 360° ÷ 돈 각도</span><strong id="nearP">—</strong></div>
         <p class="note">NEAR 공식 측정값: 5.270시간, 크기 34.4 × 11.2 × 11.2 km</p>
-        <div class="compare" id="cmp" style="margin-top:12px"></div>
+        <div class="compare" id="cmp" style="margin-top:12px"></div></div>
       </div>
       <div class="box">
         <h3>나의 결과</h3>
         <table class="log"><tbody id="sum2"></tbody></table>
-        <label class="note" for="diffWhy" style="display:block;margin-top:12px">같은 점과 다른 점, 다른 이유(모형의 가정)</label><textarea id="diffWhy" rows="2"></textarea>
-        <div class="then"><b>처음 예상</b><p id="firstShow2">—</p></div>
-        <label class="note" for="claim" style="display:block;margin-top:10px">최종 답</label><textarea id="claim" rows="2" placeholder="에로스는 약 …시간마다 한 바퀴 돌고, … 모양이다. 탐사선 값과 비교하면 …"></textarea>
-        <label class="note" for="changed2">처음 예상에서 바뀐 점</label><textarea id="changed2" rows="2"></textarea>
-        <label class="note" for="aiNote">AI 답에서 받아들인 것과 고친 것</label><textarea id="aiNote" rows="2"></textarea>
-        <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="print2">기록 인쇄 · PDF</button><button class="btn" type="button" id="saveJson">기록 파일 저장</button></div>
+        <div data-seq="n4"><label class="note" for="diffWhy" style="display:block;margin-top:12px">같은 점과 다른 점, 다른 이유(모형의 가정)</label><textarea id="diffWhy" rows="2"></textarea></div>
+        <div data-seq="n4"><div class="then"><b>처음 예상</b><p id="firstShow2">—</p></div>
+        <label class="note" for="claim" style="display:block;margin-top:10px">최종 답</label><textarea id="claim" rows="2" placeholder="에로스는 약 …시간마다 한 바퀴 돌고, … 모양이다. 탐사선 값과 비교하면 …"></textarea></div>
+        <div data-seq="n4"><label class="note" for="changed2">처음 예상에서 바뀐 점</label><textarea id="changed2" rows="2"></textarea></div>
+        <div data-seq="n4"><label class="note" for="aiNote">AI 답에서 받아들인 것과 고친 것</label><textarea id="aiNote" rows="2"></textarea></div>
+        <div class="row" data-seq="n4" style="margin-top:12px"><button class="btn primary" type="button" id="print2">기록 인쇄 · PDF</button><button class="btn" type="button" id="saveJson">기록 파일 저장</button></div>
       </div>
     </div>
   </section>

@@ -46,7 +46,8 @@ function drawCmp(){const a=+S.aiP||0;
   if(a>=1){const r=drawFolded(cmpA,a);document.getElementById('cmpALabel').textContent=`AI 주기 ${a.toFixed(3)} h · 흩어짐 ${r.toFixed(3)}`}
   else{cmpA.layers=[];cmpA.setRange(0,1,Y0,Y1);cmpA.draw();document.getElementById('cmpALabel').textContent='AI 주기를 넣으면 접힙니다'}
   const r2=drawFolded(cmpB,P);document.getElementById('cmpBLabel').textContent=`내가 찾은 주기 ${P.toFixed(3)} h · 흩어짐 ${r2.toFixed(3)}`}
-const setAi=v=>{save({aiP:+v});aiP.value=(+v).toFixed(3);drawCmp()};
+const lsItem=document.getElementById('lsItem');if(S.aiP)lsItem.dataset.clicked='1';
+const setAi=v=>{save({aiP:+v});aiP.value=(+v).toFixed(3);lsItem.dataset.clicked='1';seq&&seq.update();drawCmp()};
 document.getElementById('foldAi').onclick=()=>{if(!(+aiP.value>=1)){toast('AI가 답한 주기를 넣으세요');return}setAi(aiP.value)};
 document.getElementById('useLs').onclick=()=>setAi(2.632);
 const judge=document.getElementById('judge');if(S.judge)(judge.querySelector(`input[value="${S.judge}"]`)||{}).checked=true;
@@ -95,6 +96,7 @@ function drawSum(){const bm=best(),l1=Store.get().l1||{},mp=modelPeriod();
 document.getElementById('print2').onclick=()=>{const secs=[...document.querySelectorAll('section.step')];const was=secs.map(s=>s.hidden);secs.forEach((s,k)=>s.hidden=k!==3);window.print();secs.forEach((s,k)=>s.hidden=was[k])};
 document.getElementById('saveJson').onclick=()=>download('eros-record.json',JSON.stringify(Store.get(),null,2),'application/json');
 
+const seq=Eros.Seq(document.getElementById('lesson'));
 Stepper(document.getElementById('lesson'),i=>{
   if(i===0)drawL1();
   if(i===1){fold.resize();setP(P);drawLog()}

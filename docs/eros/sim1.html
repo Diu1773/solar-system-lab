@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1차시 탐구 시뮬레이터 · 에로스의 밝기 변화</title>
-<link rel="stylesheet" href="eros.css?v=26">
-<script defer src="data/eros-data.js?v=26"></script>
-<script defer src="eros.js?v=26"></script>
-<script defer src="sim1.js?v=26"></script>
+<link rel="stylesheet" href="eros.css?v=27">
+<script defer src="data/eros-data.js?v=27"></script>
+<script defer src="eros.js?v=27"></script>
+<script defer src="sim1.js?v=27"></script>
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -56,7 +56,7 @@
     <div class="step-title"><h2>가설별 밝기 예측</h2><small>실제 탐사선·망원경 사진으로 본 세 가지 모양</small></div>
     <div class="gbar"><div><b>목표</b>소행성의 모양에 따라 밝기 곡선이 어떻게 달라지는지 알기</div><div><b>할 일</b>① 밝기 곡선 예측 → ② 모형을 한 바퀴 돌려 밝기 측정 → ③ 예측과 비교</div><div><b>남길 것</b>모양마다 예측, 나타난 곡선의 극대 횟수와 모양</div></div>
     <div class="hyp3" id="hyp3"></div>
-    <p class="note"><b>다음:</b> 수업자료 ‘1975년 1월, 실제 관측’ → 2단계</p>
+    <p class="note" data-seq="cards"><b>다음:</b> 수업자료 ‘1975년 1월, 실제 관측’ → 2단계</p>
   </section>
 
   <section class="step" hidden>
@@ -68,19 +68,21 @@
         <p class="note" id="readout" style="margin:8px 0 0">빨간 A·B 선을 끌어 극대에 맞추기. 점에 마우스를 올리면 시각과 밝기 표시.</p>
       </div>
       <div class="box">
+        <div data-seq="s2" data-need="click" id="abItem">
         <h3>B − A</h3>
         <div class="meter" style="border:0;padding-top:0;margin-top:0"><span>극대 사이 시간</span><strong id="dt">—</strong></div>
         <div class="row"><button class="btn sm" type="button" data-nudge="A,-1">A ←</button><button class="btn sm" type="button" data-nudge="A,1">A →</button><button class="btn sm" type="button" data-nudge="B,-1">B ←</button><button class="btn sm" type="button" data-nudge="B,1">B →</button></div>
         <p class="note">버튼 한 번에 1분</p>
-        <div class="ctl"><label for="peaks">극대 횟수</label><input class="num" id="peaks" type="number" min="0" max="9" step="1"></div>
-        <div class="ctl"><label for="amp">가장 밝을 때와 어두울 때의 차 (등급)</label><input class="num" id="amp" type="number" min="0" max="3" step="0.05"></div>
-        <div class="ctl"><label>두 극대와 두 극소의 모양</label></div>
-        <div class="choice" id="shape"><label><input type="radio" name="shape" value="same">서로 비슷함</label><label><input type="radio" name="shape" value="diff">서로 뚜렷이 다름</label></div>
-        <button class="btn primary" type="button" id="saveRead" style="margin-top:14px;width:100%">측정값 기록</button>
-        <p class="note" id="savedRead"></p>
+        </div>
+        <div class="ctl" data-seq="s2"><label for="peaks">극대 횟수</label><input class="num" id="peaks" type="number" min="0" max="9" step="1"></div>
+        <div class="ctl" data-seq="s2"><label for="amp">가장 밝을 때와 어두울 때의 차 (등급)</label><input class="num" id="amp" type="number" min="0" max="3" step="0.05"></div>
+        <div data-seq="s2"><div class="ctl"><label>두 극대와 두 극소의 모양</label></div>
+        <div class="choice" id="shape"><label><input type="radio" name="shape" value="same">서로 비슷함</label><label><input type="radio" name="shape" value="diff">서로 뚜렷이 다름</label></div></div>
+        <div data-seq="s2" data-need="click" id="saveItem"><button class="btn primary" type="button" id="saveRead" style="margin-top:14px;width:100%">측정값 기록</button>
+        <p class="note" id="savedRead"></p></div>
       </div>
     </div>
-    <p class="note"><b>다음:</b> 3단계 비교와 답</p>
+    <p class="note" data-seq="s2"><b>다음:</b> 3단계 비교와 답</p>
   </section>
 
   <section class="step" hidden>
@@ -93,21 +95,21 @@
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <div class="box">
         <h3>에로스와 가장 닮은 모양</h3>
-        <div class="choice" id="hyp"><label><input type="radio" name="hyp" value="spot">무늬가 있는 둥근 소행성</label><label><input type="radio" name="hyp" value="long">길쭉한 소행성</label><label><input type="radio" name="hyp" value="peanut">땅콩 모양 소행성</label></div>
-        <textarea id="hypWhy" rows="3" style="margin-top:10px" placeholder="근거: 극대 횟수, 극대·극소 모양, 밝기 차"></textarea>
-        <div class="meter"><span>예측 자전주기 = 극대 사이 시간 × 한 바퀴의 극대 횟수</span><strong id="guess">—</strong></div>
+        <div data-seq="s3"><div class="choice" id="hyp"><label><input type="radio" name="hyp" value="spot">무늬가 있는 둥근 소행성</label><label><input type="radio" name="hyp" value="long">길쭉한 소행성</label><label><input type="radio" name="hyp" value="peanut">땅콩 모양 소행성</label></div></div>
+        <div data-seq="s3"><textarea id="hypWhy" rows="3" style="margin-top:10px" placeholder="근거: 극대 횟수, 극대·극소 모양, 밝기 차"></textarea>
+        <div class="meter"><span>예측 자전주기 = 극대 사이 시간 × 한 바퀴의 극대 횟수</span><strong id="guess">—</strong></div></div>
       </div>
-      <div class="box">
+      <div class="box" data-seq="s3">
         <h3>처음 생각과 최종 답</h3>
         <div class="then"><b>처음 생각</b><p id="firstShow">—</p></div>
         <label class="note" for="answer" style="display:block;margin-top:10px">최종 답</label>
         <textarea id="answer" rows="3" placeholder="에로스의 밝기가 변하는 까닭은 … 근거는 …"></textarea>
-        <label class="note" for="changed">처음 생각에서 바뀐 점</label>
-        <textarea id="changed" rows="2"></textarea>
-        <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="print1">기록 인쇄 · PDF</button></div>
+        <div data-seq="s3"><label class="note" for="changed">처음 생각에서 바뀐 점</label>
+        <textarea id="changed" rows="2"></textarea></div>
+        <div class="row" data-seq="s3" style="margin-top:12px"><button class="btn primary" type="button" id="print1">기록 인쇄 · PDF</button></div>
       </div>
     </div>
-    <p class="note"><b>다음:</b> 수업자료 ‘결과 나누기’ → ‘탐구 질문에 답하기’</p>
+    <p class="note" data-seq="s3"><b>다음:</b> 수업자료 ‘결과 나누기’ → ‘탐구 질문에 답하기’</p>
   </section>
 
   <div class="foot no-print">

@@ -174,6 +174,35 @@ function renderBinary(canvas,phase,label){const dpr=window.devicePixelRatio||1,W
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function hm(h){const t=Math.round(Math.abs(h)*60);return (h<0?'-':'')+Math.floor(t/60)+'시간 '+String(t%60).padStart(2,'0')+'분'}
 
-window.Eros={Store,toast,Stepper,Plot,fourierFit,ellipsoidMag,renderBody,bodyFlux,binaryFlux,renderBinary,shapeFlux,frac,download,hm,solve};
+/* Step-by-step reveal: items sharing a data-seq name appear in document order,
+   each one once the previous item is complete (radio groups chosen, text fields filled,
+   or for data-need="click" a button inside it pressed). Fields marked data-opt are skipped. */
+function Seq(root){
+  root=root||document;
+  const groups=new Map();
+  root.querySelectorAll('[data-seq]').forEach(el=>{const k=el.dataset.seq;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(el)});
+  const done=el=>{
+    if(el.dataset.need==='click')return el.dataset.clicked==='1';
+    const f=[...el.querySelectorAll('input,textarea,select')].filter(x=>x.closest('[data-seq]')===el&&!x.readOnly&&!x.disabled&&x.type!=='range'&&x.type!=='checkbox'&&!x.closest('[data-opt]')&&!x.hasAttribute('data-opt')&&!x.closest('details'));
+    const names=new Set(f.filter(x=>x.type==='radio').map(x=>x.name));
+    for(const n of names)if(!f.some(x=>x.name===n&&x.checked))return false;
+    return f.filter(x=>x.type!=='radio').every(x=>x.value.trim()!=='');
+  };
+  let first=true;
+  function update(){const shown=[];
+    for(const list of groups.values()){let open=true;
+      for(const el of list){
+        if(open&&el.classList.contains('seq-wait')){el.classList.remove('seq-wait');shown.push(el)}
+        else if(!open&&first)el.classList.add('seq-wait');
+        if(el.classList.contains('seq-wait'))open=false;else open=open&&done(el);
+      }}
+    shown.forEach(el=>el.dispatchEvent(new CustomEvent('seqshow',{bubbles:true})));
+    if(!first&&shown.length){const el=shown[shown.length-1];const r=el.getBoundingClientRect();if(r.top>innerHeight-80)el.scrollIntoView({behavior:'smooth',block:'center'})}
+    first=false}
+  root.addEventListener('input',()=>update());root.addEventListener('change',()=>update());
+  root.addEventListener('click',e=>{const b=e.target.closest('button');const s=b&&b.closest('[data-need=click]');if(s){s.dataset.clicked='1';setTimeout(update,0)}});
+  update();return {update};
+}
+window.Eros={Seq,Store,toast,Stepper,Plot,fourierFit,ellipsoidMag,renderBody,bodyFlux,binaryFlux,renderBinary,shapeFlux,frac,download,hm,solve};
 window.NIGHT_COLORS=['#1f4fa8','#c98a10','#2a8a5f','#b8322a','#5b5b5b'];
 })();
